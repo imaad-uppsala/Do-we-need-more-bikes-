@@ -20,7 +20,7 @@ from split_dataset import split_dataset, get_cv
 plt.rcParams['figure.figsize'] = (8, 5)
 np.set_printoptions(precision=3)
 
-def tunig_using_cross_validation(x_btrain, y_btrain, features, max_k=21):
+def tunig_using_cross_validation(x_btrain, y_btrain, features):
     """
     Performs hyperparameter tuning for K-NN using cross-validation.
 
@@ -51,6 +51,7 @@ def tunig_using_cross_validation(x_btrain, y_btrain, features, max_k=21):
     ])
 
     ## Define hyperparameters to investigate
+    max_k = int(np.sqrt(len(x_btrain))) # Set the maximum k to the square root of the number of training samples
     k_values = range(1, max_k + 1)
 
     param_grid = {'knn__n_neighbors': list(k_values)}
@@ -71,7 +72,7 @@ def tunig_using_cross_validation(x_btrain, y_btrain, features, max_k=21):
 
     # Only use the training set for hyperparameter tuning
     grid_search.fit(x_btrain, y_btrain)
-
+    
     best_k = grid_search.best_params_['knn__n_neighbors']
 
     print(f'Optimal number of neighbors: {best_k}')
