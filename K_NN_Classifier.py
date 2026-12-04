@@ -12,6 +12,8 @@ from sklearn.metrics import (
     accuracy_score,
     balanced_accuracy_score,
     classification_report,
+    make_scorer, 
+    f1_score,
     ConfusionMatrixDisplay
 )
 
@@ -64,7 +66,7 @@ def tunig_using_cross_validation(x_btrain, y_btrain, features):
         estimator=pipeline,
         param_grid=param_grid,
         cv=cv,
-        scoring='accuracy',
+        scoring=make_scorer(f1_score, pos_label='high_bike_demand', zero_division=0),
         return_train_score=True,
         refit=True,
         n_jobs=-1
